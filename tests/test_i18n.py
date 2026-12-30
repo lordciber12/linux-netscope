@@ -40,5 +40,48 @@ class Parity(unittest.TestCase):
         self.assertEqual(sorted(k for k in used if k not in i18n.EN), [])
 
 
+SAME_IN_BOTH = {"gui_col_ip", "gui_col_mac", "gui_col_ms", "gui_tab_dns"}
+
+
+class GuiKeys(unittest.TestCase):
+    """The GUI is bilingual: every key it uses exists in EN and ES, and no gui_ key is orphaned."""
+
+    @staticmethod
+    def used():
+        import os
+        import re
+        src = os.path.join(os.path.dirname(__file__), "..", "src", "netscope")
+        used = set()
+        for fn in ("gui.py", "gui_model.py"):
+            with open(os.path.join(src, fn), encoding="utf-8") as f:
+                text = f.read()
+            used |= set(re.findall(r'"(gui_[a-z_0-9]+)"', text))
+            used |= set(re.findall(r'\.t\("([a-z_0-9]+)"', text))
+            used |= set(re.findall(r'(?:label|button)\([^"\n]*"([a-z_0-9]+)"', text))
+        used |= {"gui_tab_" + k for k in ("dashboard", "usage", "dns", "devices", "ports", "alerts", "firewall")}
+        used |= {"gui_scope_" + k for k in ("ok", "lan", "internet", "none")}
+        used |= {"diag_" + k for k in ("healthy", "lan_problem", "isp_problem", "partial", "gateway_quiet",
+                                       "no_gateway", "no_data")}
+        used |= {"dns_ok", "dns_slow", "dns_failing", "exp_exposed", "exp_local", "exp_interface"}
+        return used - {"gui_tab_", "gui_scope_", "diag_", "dns_", "exp_", "en"}
+
+    def test_used_keys_exist_in_both_languages(self):
+        used = self.used()
+        self.assertTrue(any(k.startswith("gui_") for k in used))
+        self.assertEqual(sorted(k for k in used if k not in i18n.EN), [])
+        self.assertEqual(sorted(k for k in used if k not in i18n.ES), [])
+
+    def test_gui_keys_have_parity_and_are_used(self):
+        en = {k for k in i18n.EN if k.startswith("gui_")}
+        es = {k for k in i18n.ES if k.startswith("gui_")}
+        self.assertEqual(en, es)
+        self.assertGreater(len(en), 50)
+        self.assertEqual(sorted(en - self.used()), [], "orphan GUI strings")
+        for k in en:
+            self.assertEqual(fields(i18n.EN[k]), fields(i18n.ES[k]), k)
+            if k not in SAME_IN_BOTH:
+                self.assertNotEqual(i18n.EN[k], i18n.ES[k], "untranslated: " + k)
+
+
 if __name__ == "__main__":
     unittest.main()

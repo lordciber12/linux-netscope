@@ -3,8 +3,9 @@
 Monitor gratuito de red LAN e internet para Linux / Free Linux LAN & internet monitor.
 Python 3.9+ (solo biblioteca estándar / standard library only). MIT. Sin telemetría / No telemetry.
 
-> **Estado / Status:** parte 2 de 3 (CLI + núcleo + guardián de firewall). Sin interfaz gráfica todavía /
-> Part 2 of 3 (CLI + core + Firewall guard). No GUI yet.
+> **Estado / Status:** parte 3A de 3 (CLI + núcleo + guardián de firewall + interfaz gráfica tkinter) /
+> Part 3A of 3 (CLI + core + Firewall guard + tkinter GUI). La interfaz aún no se ha probado dibujada en una pantalla real /
+> The GUI has not yet been verified rendered on a real display.
 
 ---
 
@@ -36,6 +37,9 @@ netscope monitor
 netscope config --init       # crea ~/.local/share/netscope/config.json (hosts, umbrales, cuotas)
 ```
 Datos: solo `~/.local/share/netscope` y `~/.local/state/netscope` (respeta `XDG_DATA_HOME` / `XDG_STATE_HOME`).
+
+### Interfaz gráfica (`netscope gui`)
+Requiere `tkinter` (Debian/Ubuntu: `sudo apt install python3-tk`) y una sesión gráfica. Pestañas: Panel (diagnóstico en lenguaje claro LAN/internet, gráfico de latencia con marcas de pérdida, velocidad actual), Consumo (barras por hora/día/mes), DNS, Dispositivos (renombrar, marcar conocido, escaneo opcional de la subred privada), Puertos, Alertas y Guardián de firewall (plan → impacto → confirmación → aplicar → cuenta atrás de 60 s para conservar/revertir, historial). Selector ES/EN en la ventana. Un **banner rojo** permanente aparece mientras haya algún bloqueo activo y el botón **Restaurar todo** está siempre visible. La interfaz **nunca escala en silencio**: muestra el comando exacto y solo usa `pkexec` tras su confirmación explícita; si no, le indica el comando `sudo` para ejecutar usted. Sin root la ventana no puede leer el estado del firewall: solo conoce los bloqueos aplicados desde ella misma (botón «Comprobar estado» para leerlo con permiso).
 
 ### Guardián de firewall (`netscope block`)
 Control **visible, reversible e iniciado por usted** del nftables local. Bloquea tráfico **entrante** a puertos TCP/UDP concretos de **este equipo**.
@@ -104,6 +108,9 @@ Data lives only in `~/.local/share/netscope` and `~/.local/state/netscope` (hono
 ```
 PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
 ```
+
+### GUI (`netscope gui`)
+Needs `tkinter` (Debian/Ubuntu: `sudo apt install python3-tk`) and a graphical session; otherwise it prints a clear message and exits with code 1. Tabs: Dashboard (plain-language LAN-vs-internet diagnosis, latency line chart with loss markers, current rate), Data usage (hour/day/month bars), DNS, Devices (rename, mark known, optional private-subnet scan), Ports (exposed vs local, owning process), Alerts and Firewall guard (plan -> impact -> confirmation -> apply -> 60 s keep/revert countdown, change history). ES/EN switch in the window. A persistent **red banner** shows while any block is active and **Restore all** is always visible. The GUI **never escalates silently**: it shows the exact command and uses `pkexec` only after your explicit confirmation; otherwise it tells you to run the printed `sudo` command. Without root the window cannot read the firewall state: it only knows blocks applied from itself (use "Check firewall state" to read it with your permission). "Until I restore" blocks remain terminal-only.
 
 ### Firewall guard (`netscope block`)
 A **visible, reversible, user-initiated** control of the local nftables. It blocks **inbound** traffic to specific TCP/UDP ports on **this computer**.

@@ -461,6 +461,12 @@ def cmd_block_history(ctx, a):
     return 0
 
 
+def cmd_gui(ctx, a):
+    """Open the desktop window (needs tkinter and a graphical session)."""
+    from . import gui
+    return gui.run(ctx.system, ctx.lang, ctx.deps, ctx.deps.get("err"))
+
+
 def cmd_config(ctx, a):
     p = paths.config_path(ctx.env)
     if a.init:
@@ -570,6 +576,7 @@ def build_parser():
     sp.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     sp = add("config", cmd_config, help="show config path")
     sp.add_argument("--init", action="store_true", help="write a default config file if missing")
+    add("gui", cmd_gui, help="desktop window (tkinter): dashboard, usage, DNS, devices, ports, alerts, firewall")
     sp = add("block", None, help="Firewall guard: visible, reversible inbound port blocks (nftables)")
     ap.block_parser = sp
     bsub = sp.add_subparsers(dest="block_cmd")
