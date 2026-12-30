@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netscope"
+version = "0.1.0"
+description = "Free Linux LAN & internet monitor: latency, usage, DNS, devices, listening ports, local alerts. No telemetry."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Anthony Atencio / Elementx Corporation" }]
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+]
+
+[project.scripts]
+netscope = "netscope.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

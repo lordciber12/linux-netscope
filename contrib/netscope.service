@@ -1,0 +1,12 @@
+# Systemd USER unit example. Copy to ~/.config/systemd/user/netscope.service, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now netscope
+# Adjust ExecStart if netscope is not in ~/.local/bin.
+[Unit]
+Description=NetScope local network monitor
+
+[Service]
+ExecStart=%h/.local/bin/netscope monitor
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
