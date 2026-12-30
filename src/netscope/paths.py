@@ -1,7 +1,8 @@
 """Data locations. Only two directories are ever used (XDG aware):
 
 * ``$XDG_DATA_HOME/netscope``  (default ``~/.local/share/netscope``)  - database, config
-* ``$XDG_STATE_HOME/netscope`` (default ``~/.local/state/netscope``)  - alerts.log
+* ``$XDG_STATE_HOME/netscope`` (default ``~/.local/state/netscope``)  - alerts.log,
+  firewall-changes.log, firewall-pending.json
 """
 import os
 
@@ -38,6 +39,14 @@ def config_path(env=None):
 
 def alerts_log_path(env=None):
     return os.path.join(state_dir(env), "alerts.log")
+
+
+def firewall_log_path(env=None):
+    return os.path.join(state_dir(env), "firewall-changes.log")
+
+
+def firewall_pending_path(env=None):
+    return os.path.join(state_dir(env), "firewall-pending.json")
 
 
 def ensure_dir(path):

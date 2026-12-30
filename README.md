@@ -3,8 +3,8 @@
 Monitor gratuito de red LAN e internet para Linux / Free Linux LAN & internet monitor.
 Python 3.9+ (solo biblioteca estándar / standard library only). MIT. Sin telemetría / No telemetry.
 
-> **Estado / Status:** parte 1 de 3 (CLI + núcleo). Sin interfaz gráfica ni firewall todavía /
-> Part 1 of 3 (CLI + core). No GUI and no firewall yet.
+> **Estado / Status:** parte 2 de 3 (CLI + núcleo + guardián de firewall). Sin interfaz gráfica todavía /
+> Part 2 of 3 (CLI + core + Firewall guard). No GUI yet.
 
 ---
 
@@ -37,6 +37,28 @@ netscope config --init       # crea ~/.local/share/netscope/config.json (hosts, 
 ```
 Datos: solo `~/.local/share/netscope` y `~/.local/state/netscope` (respeta `XDG_DATA_HOME` / `XDG_STATE_HOME`).
 
+### Guardián de firewall (`netscope block`)
+Control **visible, reversible e iniciado por usted** del nftables local. Bloquea tráfico **entrante** a puertos TCP/UDP concretos de **este equipo**.
+
+**Alcance (léalo antes de usarlo):** solo tráfico entrante a ESTE equipo. **No** es un firewall de router/LAN, **no** filtra tráfico saliente y **no** bloquea a otros dispositivos. Toda acción puede reproducirse y deshacerse a mano.
+
+```
+netscope block plan 8080                 # no cambia nada: quién usa el puerto, impacto exacto, comandos nft, reversión
+sudo netscope block apply 8080           # pide escribir el número de puerto; prueba de 60 s
+sudo netscope block apply 8080 9090 --expiry 1h --proto tcp
+sudo netscope block keep                 # confirma antes de que acaben los 60 s
+sudo netscope block list                 # bloqueos activos y tiempo restante
+sudo netscope block restore 8080         # o: restore --all (borra la tabla entera)
+netscope block history                   # ~/.local/state/netscope/firewall-changes.log
+```
+- **Solo nftables y una única tabla propia `inet netscope`.** Nunca toca otras tablas ni cadenas, nunca ejecuta `flush ruleset`, nunca edita reglas suyas. ufw/firewalld activos se detectan y se avisa; jamás se modifican.
+- **El kernel hace cumplir la caducidad:** los puertos bloqueados son elementos de un set con `timeout`; desaparecen solos aunque cierre NetScope o falle. Caducidades: 5 min / **15 min (por defecto)** / 1 h / 24 h / "hasta que restaure" (exige escribir una frase de confirmación adicional; `--yes` no la omite).
+- **Flujo seguro:** `plan` → `apply` (hay que teclear el/los puerto(s); `--yes` solo con números explícitos, nunca rangos ni "all") → comprobación en seco `nft -c` → aplicación → **ventana de 60 s**: el bloqueo se crea con 60 s de vida y solo `block keep` (o responder `keep` al aviso) lo extiende a la caducidad elegida; si no, el kernel lo revierte.
+- **Protección de la conexión de administración (rechazo duro, sin opción para forzarlo):** puerto(s) de sshd con sesión establecida, puerto de `SSH_CONNECTION`/`SSH_CLIENT`, puertos marcados como protegidos (`protected_ports` en la configuración), DNS 53 si es el único resolutor, cliente DHCP UDP 68, RDP 3389 / VNC 5900-5909 con sesión entrante establecida (con aviso fuerte si no la hay). También se rechazan el puerto 0, rangos, "all", más de 20 puertos y puertos inválidos.
+- **Root:** hace falta `sudo`. NetScope nunca escala privilegios en silencio ni guarda contraseñas. Sin `nft` instalado la función queda desactivada con un mensaje claro; la monitorización sigue funcionando.
+- **Reversión manual:** `sudo nft delete table inet netscope` quita todo.
+- Detalles: [docs/firewall-guard.md](docs/firewall-guard.md).
+
 ### Limitaciones
 - **No es un sniffer de paquetes.** No captura ni inspecciona tráfico.
 - **Sin ancho de banda por proceso:** el consumo es por interfaz (`/proc/net/dev`).
@@ -44,7 +66,8 @@ Datos: solo `~/.local/share/netscope` y `~/.local/state/netscope` (respeta `XDG_
 - La vista de dispositivos es pasiva: solo ve vecinos ya presentes en la tabla ARP/neighbour de esta máquina. La lista de fabricantes (OUI) es **un subconjunto pequeño y parcial**, sin verificar contra el registro IEEE.
 - Con TCP, una conexión rechazada cuenta como "arriba" (el host respondió). Para nombres de host el tiempo incluye la resolución DNS.
 - **Solo probado en sandbox** (ver CHANGELOG / PR): no se ha verificado en una LAN real ni con un proveedor real.
-- Sin GUI ni firewall en esta parte.
+- **Guardián de firewall:** solo entrante y solo este equipo; no es un firewall de router/LAN. Las reglas generadas se comprobaron con `nft -c` (sintaxis) pero **no se aplicaron contra un nftables real**, ni se probó la recuperación tras un bloqueo accidental real. Con `sudo` el entorno puede perder `SSH_CONNECTION`; la protección SSH también usa `/proc` (sesiones establecidas de sshd). Con ufw/firewalld activos, un descarte en cualquiera de las reglas bloquea el tráfico.
+- Sin GUI en esta parte (el modelo listo para GUI es `src/netscope/block_model.py`).
 
 ---
 
@@ -82,6 +105,28 @@ Data lives only in `~/.local/share/netscope` and `~/.local/state/netscope` (hono
 PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
 ```
 
+### Firewall guard (`netscope block`)
+A **visible, reversible, user-initiated** control of the local nftables. It blocks **inbound** traffic to specific TCP/UDP ports on **this computer**.
+
+**Scope (read before use):** inbound traffic to THIS host only. It is **not** a router/LAN firewall, **not** outbound filtering and it does **not** block other devices. Every action can be reproduced and undone by hand.
+
+```
+netscope block plan 8080                 # changes nothing: port owner, exact impact, nft commands, rollback
+sudo netscope block apply 8080           # asks you to type the port number; 60 s trial
+sudo netscope block apply 8080 9090 --expiry 1h --proto tcp
+sudo netscope block keep                 # confirm before the 60 s are over
+sudo netscope block list                 # active blocks with remaining time
+sudo netscope block restore 8080         # or: restore --all (deletes the whole table)
+netscope block history                   # ~/.local/state/netscope/firewall-changes.log
+```
+- **nftables only, in ONE dedicated table `inet netscope`.** It never touches other tables or chains, never runs `flush ruleset`, never edits your rules. Active ufw/firewalld are detected and warned about, never modified.
+- **The kernel enforces expiry:** blocked ports are elements of a set with a per-element `timeout`, so they disappear by themselves even if NetScope is closed or crashes. Expiries: 5 min / **15 min (default)** / 1 h / 24 h / "until I restore" (needs an extra typed confirmation sentence; `--yes` does not skip it).
+- **Safe flow:** `plan` -> `apply` (you must type the port number(s); `--yes` only with explicit numbers, never ranges or "all") -> `nft -c` dry-run -> apply -> **60-second window**: the block is created with a 60 s timeout and only `block keep` (or answering `keep` at the prompt) extends it to the chosen expiry; otherwise the kernel reverts it.
+- **Admin-connection protection (hard refusal, no override flag):** sshd port(s) with an established session, the port in `SSH_CONNECTION`/`SSH_CLIENT`, ports you mark as protected (`protected_ports` in the config), DNS 53 when it is the only resolver, DHCP client UDP 68, RDP 3389 / VNC 5900-5909 with an established inbound session (strong warning otherwise). Port 0, ranges, "all", more than 20 ports and invalid ports are also refused.
+- **Root:** needs `sudo`. NetScope never escalates silently and never stores a password. Without `nft` the feature is disabled with a clear message; monitoring keeps working.
+- **Manual rollback:** `sudo nft delete table inet netscope` removes everything.
+- Details: [docs/firewall-guard.md](docs/firewall-guard.md).
+
 ### Limitations
 - **Not a packet sniffer.** It does not capture or inspect traffic.
 - **No per-process bandwidth:** usage is per interface (`/proc/net/dev`).
@@ -89,7 +134,8 @@ PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
 - The device view is passive: it only sees neighbours already in this machine's ARP/neighbour table. The vendor (OUI) list is a **small, partial subset**, not checked against the IEEE registry.
 - With TCP probes a refused connection counts as "up" (the host answered). For hostnames the time includes the DNS lookup.
 - **Sandbox-tested only** (see CHANGELOG / PR): not verified on a real LAN or against a real ISP.
-- No GUI and no firewall in this part.
+- **Firewall guard:** inbound only and this host only; not a router/LAN firewall. Generated rulesets were syntax-checked with `nft -c` but **never applied to a real nftables**, and recovery from a real accidental lockout was not tested. Under `sudo` the environment may lose `SSH_CONNECTION`; SSH protection also uses `/proc` (established sshd sessions). With ufw/firewalld active, a drop in either rule set blocks the traffic.
+- No GUI in this part (the GUI-ready model is `src/netscope/block_model.py`).
 
 ## License
 MIT - Copyright (c) 2026 Anthony Atencio / Elementx Corporation
