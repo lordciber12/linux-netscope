@@ -1,0 +1,27 @@
+# TEMPLATE. Copy by hand to .github/workflows/tests.yml (that directory is protected
+# for the automation that produced this file, so it is not created here).
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests (standard library only, no pip install)
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -t . -v
+      - name: Build the single-file zipapp and run it
+        run: |
+          python3 scripts/build_zipapp.py
+          python3 dist/netscope.pyz --version
+      - name: Assets are up to date
+        run: python3 scripts/make_assets.py --check
