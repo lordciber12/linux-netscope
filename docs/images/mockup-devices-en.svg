@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-label="NetScope devices mockup (illustration)">
+<title>NetScope devices mockup (illustration)</title>
+<desc>ILLUSTRATION - NOT A SCREENSHOT (the GUI has not been rendered yet)</desc>
+<rect x="0" y="0" width="1000" height="620" rx="0" fill="#0d1117" stroke="#30363d"/>
+<rect x="0" y="0" width="1000" height="34" rx="0" fill="#010409" stroke="#30363d"/>
+<text x="14" y="22" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22d3ee" text-anchor="start">NetScope</text>
+<text x="986" y="22" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="end">ES | EN</text>
+<rect x="14" y="44" width="86" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="57" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Dashboard</text>
+<rect x="106" y="44" width="94" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="153" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Data usage</text>
+<rect x="206" y="44" width="38" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="225" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">DNS</text>
+<rect x="250" y="44" width="70" height="28" rx="4" fill="#161b22" stroke="#22d3ee"/>
+<text x="285" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#22d3ee" text-anchor="middle">Devices</text>
+<rect x="326" y="44" width="54" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="353" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Ports</text>
+<rect x="386" y="44" width="62" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="417" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Alerts</text>
+<rect x="454" y="44" width="126" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="517" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Firewall guard</text>
+<rect x="0" y="594" width="1000" height="26" fill="#d29922"/>
+<text x="500" y="612" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">ILLUSTRATION - NOT A SCREENSHOT (the GUI has not been rendered yet)</text>
+<text x="18" y="112" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="18" font-weight="bold" fill="#e6edf3" text-anchor="start">Devices on the network</text>
+<rect x="14" y="126" width="972" height="176" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="28" y="150" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8b949e" text-anchor="start">Name</text>
+<text x="188" y="150" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8b949e" text-anchor="start">IP</text>
+<text x="328" y="150" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8b949e" text-anchor="start">MAC</text>
+<text x="518" y="150" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8b949e" text-anchor="start">Vendor</text>
+<text x="658" y="150" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8b949e" text-anchor="start">Known</text>
+<text x="768" y="150" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#8b949e" text-anchor="start">Last seen</text>
+<line x1="14" y1="160" x2="986" y2="160" stroke="#30363d"/>
+<text x="28" y="182" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">router</text>
+<text x="188" y="182" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">192.168.1.1</text>
+<text x="328" y="182" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">aa:bb:cc:00:00:01</text>
+<text x="518" y="182" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">-</text>
+<text x="658" y="182" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#3fb950" text-anchor="start">yes</text>
+<text x="768" y="182" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">now</text>
+<line x1="14" y1="194" x2="986" y2="194" stroke="#30363d"/>
+<text x="28" y="216" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">laptop</text>
+<text x="188" y="216" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">192.168.1.20</text>
+<text x="328" y="216" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">aa:bb:cc:00:00:02</text>
+<text x="518" y="216" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">-</text>
+<text x="658" y="216" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#3fb950" text-anchor="start">yes</text>
+<text x="768" y="216" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">now</text>
+<line x1="14" y1="228" x2="986" y2="228" stroke="#30363d"/>
+<text x="28" y="250" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">tv-salon</text>
+<text x="188" y="250" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">192.168.1.31</text>
+<text x="328" y="250" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">aa:bb:cc:00:00:03</text>
+<text x="518" y="250" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">-</text>
+<text x="658" y="250" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#3fb950" text-anchor="start">yes</text>
+<text x="768" y="250" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">2 min</text>
+<rect x="15" y="262" width="970" height="32" fill="#3b1d1f"/>
+<line x1="14" y1="262" x2="986" y2="262" stroke="#30363d"/>
+<text x="28" y="284" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">?</text>
+<text x="188" y="284" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">192.168.1.77</text>
+<text x="328" y="284" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">aa:bb:cc:00:00:99</text>
+<text x="518" y="284" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">-</text>
+<text x="658" y="284" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#f85149" text-anchor="start">no</text>
+<text x="768" y="284" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="normal" fill="#e6edf3" text-anchor="start">now</text>
+<text x="30" y="336" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="15" font-weight="bold" fill="#f85149" text-anchor="start">NEW unknown device - 192.168.1.77</text>
+</svg>

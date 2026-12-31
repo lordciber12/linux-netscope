@@ -27,6 +27,8 @@ DEFAULTS = {
     "monitor_devices_every": 2,
     "monitor_ports_every": 2,
     "notify": True,
+    # Firewall guard: ports NetScope must never block (extra to the built-in protections)
+    "protected_ports": [],
 }
 
 

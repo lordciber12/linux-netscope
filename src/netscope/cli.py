@@ -3,14 +3,15 @@ import argparse
 import csv
 import json
 import os
+import select
 import shutil
 import signal
 import sys
 import threading
 import time
 
-from . import (__version__, alerts, config, db, devices, dnscheck, i18n, paths, ports, probes,
-               usage)
+from . import (__version__, alerts, block_model, blocker, config, db, devices, dnscheck, i18n, paths,
+               ports, probes, usage)
 from .system import System
 from .usage import human_bytes
 
@@ -300,6 +301,172 @@ def cmd_purge(ctx, a):
     return 0
 
 
+# ------------------------------------------------------- firewall guard
+def _guard(ctx):
+    return blocker.Guard(ctx.system, ctx.cfg, ctx.deps.get("nft_backend"),
+                         ctx.deps.get("geteuid"), ctx.deps.get("pw"), ctx.deps.get("chown"))
+
+
+def _say(ctx, msgs):
+    for m in msgs:
+        ctx.p(m.render(ctx.lang))
+
+
+def _ask(ctx, prompt, timeout=None):
+    """Prompt on the terminal; with a timeout (real terminals/pipes) silence returns ''."""
+    ctx.out.write(prompt)
+    ctx.out.flush()
+    if timeout is not None and "ask_timeout" not in ctx.deps:
+        try:
+            ready, _, _ = select.select([ctx.inp], [], [], timeout)
+            if not ready:
+                ctx.p("")
+                return ""
+        except (AttributeError, ValueError, OSError, TypeError):
+            pass                       # not a real file (tests): fall through to readline
+    return (ctx.inp.readline() or "").strip()
+
+
+def print_block_plan(ctx, plan):
+    ctx.p(ctx.t("block_h_plan"))
+    if plan.ports:
+        ctx.p(ctx.t("block_h_owners"))
+        for o in plan.owners:
+            if o["proto"] is None:
+                ctx.p(ctx.t("block_owner_none", port=o["port"]))
+            else:
+                ctx.p(ctx.t("block_owner", port=o["port"], proto=o["proto"], addr=o["addr"],
+                            process=("%s (%s)" % (o["process"], o["pid"])) if o["pid"] else "?",
+                            exposure=ctx.t("exp_" + o["exposure"])))
+    if plan.refusals:
+        ctx.p(ctx.t("block_h_refused"))
+        for m in plan.refusals:
+            ctx.p("  " + m.render(ctx.lang))
+    if plan.ports and plan.impact:
+        ctx.p(ctx.t("block_h_impact"))
+        for m in plan.impact:
+            ctx.p("  " + m.render(ctx.lang))
+    if plan.warnings:
+        ctx.p(ctx.t("block_h_warnings"))
+        for m in plan.warnings:
+            ctx.p("  " + m.render(ctx.lang))
+    if plan.notes:
+        ctx.p(ctx.t("block_h_notes"))
+        for m in plan.notes:
+            ctx.p("  " + m.render(ctx.lang))
+    if plan.commands:
+        ctx.p(ctx.t("block_h_commands"))
+        for key, cmd in zip(("block_c_dryrun", "block_c_apply", "block_c_keep"), plan.commands):
+            ctx.p(ctx.t(key))
+            ctx.p(cmd)                  # not indented: the heredoc must stay paste-able
+    ctx.p(ctx.t("block_h_rollback"))
+    ctx.p("    " + plan.rollback)
+    ctx.p(ctx.t("block_scope"))
+
+
+def cmd_block_plan(ctx, a):
+    plan = _guard(ctx).plan(a.ports, a.proto, a.expiry)
+    if a.json:
+        ctx.p(json.dumps(plan.as_dict(), indent=2))
+    else:
+        print_block_plan(ctx, plan)
+    return 0 if plan.ok else 2
+
+
+def cmd_block_apply(ctx, a):
+    g = _guard(ctx)
+    typed = forever = None
+    if g.ready() is None:
+        plan = g.plan(a.ports, a.proto, a.expiry)
+        if plan.ok:                     # refusals are printed (and logged) by apply() below
+            print_block_plan(ctx, plan)
+            if not a.yes:
+                typed = _ask(ctx, ctx.t("block_prompt_ports",
+                                        ports=" ".join(str(p) for p in plan.ports)))
+            if blocker.EXPIRIES[plan.expiry] is None:      # --yes never covers this one
+                ctx.p(ctx.t("block_prompt_forever", sentence=i18n.t(blocker.FOREVER_KEY, ctx.lang)))
+                forever = _ask(ctx, "> ")
+    res = g.apply(a.ports, a.proto, a.expiry, typed, forever, a.yes, ctx.lang)
+    _say(ctx, res.msgs)
+    if not res.ok:
+        return res.code or 1
+    if a.no_wait:
+        ctx.p(ctx.t("block_keep_hint", sec=blocker.WINDOW_SECONDS))
+        return 0
+    left = max(1.0, res.deadline - ctx.system.now() - 3)
+    if _ask(ctx, ctx.t("block_prompt_keep", sec=blocker.WINDOW_SECONDS), left).lower() == "keep":
+        k = g.keep(res.ports)
+        _say(ctx, k.msgs)
+        return k.code
+    ctx.p(ctx.t("block_reverting", sec=blocker.WINDOW_SECONDS))
+    return 0
+
+
+def cmd_block_keep(ctx, a):
+    res = _guard(ctx).keep(a.ports or None, a.expiry)
+    _say(ctx, res.msgs)
+    return res.code
+
+
+def cmd_block_list(ctx, a):
+    g = _guard(ctx)
+    st = g.state()
+    if a.json:
+        ctx.p(json.dumps({k: ([b.as_dict() for b in v] if k == "blocks" else
+                              (v.as_dict() if k == "banner" and v else v))
+                          for k, v in st.items()}, indent=2))
+        return 0 if st["available"] and st["status"] in ("ok", "absent") else 1
+    if not st["available"]:
+        ctx.p(ctx.t("block_unavailable"))
+        return 3
+    if st["status"] == "denied":
+        ctx.p(ctx.t("block_list_denied"))
+        return 4
+    if st["status"] in ("error", "foreign"):
+        ctx.p(ctx.t("block_table_foreign" if st["status"] == "foreign" else "block_state_unknown",
+                    error=st["error"]))
+        return 1
+    if not st["blocks"]:
+        ctx.p(ctx.t("block_list_none"))
+        return 0
+    ctx.p(ctx.t("block_list_title"))
+    for b in st["blocks"]:
+        if b.remaining is None:
+            rem = ctx.t("block_list_forever")
+        elif b.pending:
+            rem = ctx.t("block_list_pending", t=blocker.fmt_remaining(b.remaining))
+        else:
+            rem = ctx.t("block_list_remaining", t=blocker.fmt_remaining(b.remaining))
+        ctx.p(ctx.t("block_list_row", proto=b.proto.upper(), port=b.port, remaining=rem))
+    ctx.p(ctx.t("block_scope"))
+    return 0
+
+
+def cmd_block_restore(ctx, a):
+    if a.all == bool(a.port):
+        ctx.p(ctx.t("block_restore_usage"))
+        return 2
+    res = _guard(ctx).restore(a.port, a.all)
+    _say(ctx, res.msgs)
+    return res.code
+
+
+def cmd_block_history(ctx, a):
+    g = _guard(ctx)
+    text = g.history()
+    if text:
+        ctx.out.write(text)
+    else:
+        ctx.p(ctx.t("block_history_none", path=g.log.path))
+    return 0
+
+
+def cmd_gui(ctx, a):
+    """Open the desktop window (needs tkinter and a graphical session)."""
+    from . import gui
+    return gui.run(ctx.system, ctx.lang, ctx.deps, ctx.deps.get("err"))
+
+
 def cmd_config(ctx, a):
     p = paths.config_path(ctx.env)
     if a.init:
@@ -409,6 +576,37 @@ def build_parser():
     sp.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     sp = add("config", cmd_config, help="show config path")
     sp.add_argument("--init", action="store_true", help="write a default config file if missing")
+    add("gui", cmd_gui, help="desktop window (tkinter): dashboard, usage, DNS, devices, ports, alerts, firewall")
+    sp = add("block", None, help="Firewall guard: visible, reversible inbound port blocks (nftables)")
+    ap.block_parser = sp
+    bsub = sp.add_subparsers(dest="block_cmd")
+
+    def badd(name, fn, **kw):
+        b = bsub.add_parser(name, parents=[common], **kw)
+        b.set_defaults(fn=fn)
+        return b
+
+    def block_opts(b):
+        b.add_argument("ports", nargs="+", metavar="PORT",
+                       help="explicit port numbers (no ranges, no 'all', max %d)" % blocker.MAX_PORTS)
+        b.add_argument("--proto", choices=["tcp", "udp", "both"], default="both")
+        b.add_argument("--expiry", default=blocker.DEFAULT_EXPIRY, choices=list(blocker.EXPIRIES),
+                       help="5m | 15m (default) | 1h | 24h | forever (= until I restore)")
+    b = badd("plan", cmd_block_plan, help="show owners, impact, exact nft commands and rollback; changes nothing")
+    block_opts(b)
+    b = badd("apply", cmd_block_apply, help="block ports (needs root, typed confirmation, 60 s trial)")
+    block_opts(b)
+    b.add_argument("--yes", action="store_true",
+                   help="skip the typed port confirmation (explicit ports only; never for 'forever')")
+    b.add_argument("--no-wait", action="store_true", help="do not wait for the keep prompt; use `block keep`")
+    b = badd("keep", cmd_block_keep, help="confirm blocks still in their 60 s trial window")
+    b.add_argument("ports", nargs="*", metavar="PORT")
+    b.add_argument("--expiry", default=None, choices=list(blocker.EXPIRIES))
+    badd("list", cmd_block_list, help="active blocks with remaining time")
+    b = badd("restore", cmd_block_restore, help="unblock a port, or --all (deletes table inet netscope)")
+    b.add_argument("port", nargs="?")
+    b.add_argument("--all", action="store_true")
+    badd("history", cmd_block_history, help="print the firewall change log")
     return ap
 
 
@@ -424,7 +622,7 @@ def main(argv=None, system=None, out=None, inp=None, deps=None):
     ap = build_parser()
     a = ap.parse_args(argv)
     if not getattr(a, "fn", None):
-        ap.print_help(out)
+        (ap.block_parser if getattr(a, "cmd", None) == "block" else ap).print_help(out)
         return 0
     a.json = getattr(a, "json", False)
     ctx = Ctx(system, out, inp, getattr(a, "lang", None) or detect_lang(system.env), deps)
