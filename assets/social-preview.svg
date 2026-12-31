@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="NetScope social preview">
+<title>NetScope social preview</title>
+<desc></desc>
+<rect width="1280" height="640" fill="#0d1117"/>
+<defs><linearGradient id="sweeps" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0.45"/></linearGradient></defs>
+<circle cx="250" cy="315" r="170" fill="none" stroke="#22d3ee" stroke-width="12.24"/>
+<circle cx="250" cy="315" r="115.6" fill="none" stroke="#22d3ee" stroke-width="7.65" opacity="0.45"/>
+<circle cx="250" cy="315" r="61.2" fill="none" stroke="#22d3ee" stroke-width="7.65" opacity="0.45"/>
+<path d="M 80 315 H 420 M 250 145 V 485" stroke="#22d3ee" stroke-width="5.355" opacity="0.3"/>
+<path d="M 250 315 L 250.00 145.00 A 170 170 0 0 1 380.23 205.73 Z" fill="url(#sweeps)"/>
+<line x1="250" y1="315" x2="380.23" y2="205.73" stroke="#22d3ee" stroke-width="9.945" stroke-linecap="round"/>
+<path d="M 254.72 288.21 A 27.20 27.20 0 0 1 276.79 310.28" fill="none" stroke="#3fb950" stroke-width="8.415" stroke-linecap="round"/>
+<path d="M 257.68 271.47 A 44.20 44.20 0 0 1 293.53 307.32" fill="none" stroke="#3fb950" stroke-width="8.415" stroke-linecap="round"/>
+<path d="M 260.63 254.73 A 61.20 61.20 0 0 1 310.27 304.37" fill="none" stroke="#3fb950" stroke-width="8.415" stroke-linecap="round"/>
+<circle cx="250" cy="315" r="11.9" fill="#3fb950"/>
+<circle cx="338.40" cy="264.00" r="8.5" fill="#e6edf3"/>
+<text x="500" y="285" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="120" font-weight="700" fill="#e6edf3">Net<tspan fill="#22d3ee">Scope</tspan></text>
+<text x="504" y="350" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="38" fill="#e6edf3">LAN &amp; internet monitor for Linux</text>
+<text x="504" y="400" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="38" fill="#8b949e">Monitor de red para Linux</text>
+<text x="504" y="480" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="28" fill="#3fb950">latency &#183; usage &#183; DNS &#183; devices &#183; ports &#183; firewall guard</text>
+<text x="504" y="530" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="26" fill="#8b949e">zero dependencies &#183; local only &#183; MIT</text>
+</svg>
