@@ -1,0 +1,23 @@
+# EXAMPLE systemd USER unit for `netscope monitor`. NOT installed automatically.
+# Install by hand (no sudo; it runs as you):
+#   mkdir -p ~/.config/systemd/user
+#   cp docs/netscope-monitor.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now netscope-monitor
+# Stop/remove:
+#   systemctl --user disable --now netscope-monitor
+#   rm ~/.config/systemd/user/netscope-monitor.service
+# Adjust ExecStart if `netscope` is not in ~/.local/bin (install.sh puts it there).
+# The monitor only samples and alerts locally; it never changes the firewall.
+[Unit]
+Description=NetScope local network monitor (user unit)
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/netscope monitor
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

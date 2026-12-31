@@ -1,0 +1,17 @@
+# NetScope desktop entry. NOT installed automatically.
+# To install for your user only:
+#   cp packaging/netscope.desktop ~/.local/share/applications/
+#   mkdir -p ~/.local/share/icons/hicolor/256x256/apps
+#   cp assets/icon.png ~/.local/share/icons/hicolor/256x256/apps/netscope.png
+# Needs `netscope` on PATH (see install.sh) and python3-tk for the window.
+[Desktop Entry]
+Type=Application
+Name=NetScope
+GenericName=Network monitor
+Comment=LAN and internet monitor (latency, usage, DNS, devices, ports, firewall guard)
+Comment[es]=Monitor de red LAN e internet (latencia, consumo, DNS, dispositivos, puertos, guardián de firewall)
+Exec=netscope gui
+Icon=netscope
+Terminal=false
+Categories=Network;Monitor;
+Keywords=network;latency;dns;ports;firewall;

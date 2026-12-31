@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-label="NetScope firewall guard mockup (illustration)">
+<title>NetScope firewall guard mockup (illustration)</title>
+<desc>ILUSTRACION - NO ES UNA CAPTURA (la interfaz aun no se ha dibujado)</desc>
+<rect x="0" y="0" width="1000" height="620" rx="0" fill="#0d1117" stroke="#30363d"/>
+<rect x="0" y="0" width="1000" height="34" rx="0" fill="#010409" stroke="#30363d"/>
+<text x="14" y="22" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" font-weight="bold" fill="#22d3ee" text-anchor="start">NetScope</text>
+<text x="986" y="22" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="end">ES | EN</text>
+<rect x="14" y="44" width="54" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="41" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Panel</text>
+<rect x="74" y="44" width="70" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="109" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Consumo</text>
+<rect x="150" y="44" width="38" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="169" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">DNS</text>
+<rect x="194" y="44" width="110" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="249" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Dispositivos</text>
+<rect x="310" y="44" width="70" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="345" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Puertos</text>
+<rect x="386" y="44" width="70" height="28" rx="4" fill="#0d1117" stroke="#30363d"/>
+<text x="421" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#8b949e" text-anchor="middle">Alertas</text>
+<rect x="462" y="44" width="150" height="28" rx="4" fill="#161b22" stroke="#22d3ee"/>
+<text x="537" y="63" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="normal" fill="#22d3ee" text-anchor="middle">Guardian firewall</text>
+<rect x="0" y="82" width="1000" height="34" fill="#8e1519"/>
+<text x="14" y="104" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="start">BLOQUEO ACTIVO: el puerto 8080/tcp esta bloqueado - el kernel lo revertira solo</text>
+<rect x="870" y="87" width="118" height="24" rx="4" fill="#f85149" stroke="#ffffff"/>
+<text x="929" y="104" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Restaurar todo</text>
+<rect x="0" y="594" width="1000" height="26" fill="#d29922"/>
+<text x="500" y="612" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle">ILUSTRACION - NO ES UNA CAPTURA (la interfaz aun no se ha dibujado)</text>
+<text x="18" y="146" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="18" font-weight="bold" fill="#e6edf3" text-anchor="start">Guardian de firewall - solo entrante a ESTE equipo</text>
+<rect x="14" y="160" width="972" height="64" rx="6" fill="#3a2a05" stroke="#d29922"/>
+<text x="30" y="186" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" font-weight="bold" fill="#d29922" text-anchor="start">(!) Aviso</text>
+<text x="30" y="210" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" font-weight="normal" fill="#e6edf3" text-anchor="start">Bloquea trafico ENTRANTE a este equipo. No es un firewall de router/LAN.</text>
+<rect x="14" y="236" width="972" height="44" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="30" y="264" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" font-weight="normal" fill="#e6edf3" text-anchor="start">Impacto: nada escucha en 8080 salvo python3 (pid 4242).</text>
+<rect x="14" y="292" width="972" height="96" rx="6" fill="#1a0b0d" stroke="#f85149"/>
+<text x="30" y="328" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="24" font-weight="bold" fill="#f85149" text-anchor="start">Conservar o revertir: quedan 42 s</text>
+<rect x="30" y="344" width="940" height="12" rx="6" fill="#30363d"/>
+<rect x="30" y="344" width="658" height="12" rx="6" fill="#f85149"/>
+<rect x="670" y="362" width="140" height="20" rx="4" fill="#3fb950" stroke="#3fb950"/>
+<text x="740" y="377" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#000000" text-anchor="middle">Conservar bloqueo</text>
+<rect x="830" y="362" width="140" height="20" rx="4" fill="#161b22" stroke="#f85149"/>
+<text x="900" y="377" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" font-weight="bold" fill="#f85149" text-anchor="middle">Revertir ya</text>
+<rect x="14" y="402" width="972" height="100" rx="6" fill="#161b22" stroke="#30363d"/>
+<text x="30" y="426" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" font-weight="bold" fill="#8b949e" text-anchor="start">Historial (firewall-changes.log)</text>
+<text x="30" y="454" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="normal" fill="#e6edf3" text-anchor="start">[2026-01-01T12:00:00+0000] apply  8080/tcp  ok  (prueba 60 s)</text>
+<text x="30" y="478" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="12" font-weight="normal" fill="#e6edf3" text-anchor="start">[2026-01-01T11:59:10+0000] plan   8080/tcp  sin cambios</text>
+</svg>
